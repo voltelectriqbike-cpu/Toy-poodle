@@ -1,0 +1,123 @@
+import nodemailer from 'nodemailer';
+
+export const SITE_CONTACT_EMAIL =
+  process.env.SITE_CONTACT_EMAIL?.trim() ||
+  process.env.CONTACT_EMAIL?.trim() ||
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
+  'adopt@miniaturetoypoodle.com';
+
+export class MailerConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MailerConfigError';
+  }
+}
+
+const EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+export function isValidEmail(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (trimmed.length < 5 || trimmed.length > 254) return false;
+  if (/[\r\n\s]/.test(trimmed)) return false;
+  return EMAIL_REGEX.test(trimmed);
+}
+
+export function sanitizeText(value: unknown, maxLength = 500): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\0/g, '').trim().slice(0, maxLength);
+}
+
+export function sanitizeHeader(value: string, maxLength = 180): string {
+  return value.replace(/[\r\n\0]+/g, ' ').trim().slice(0, maxLength);
+}
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getSmtpConfig() {
+  const host =
+    process.env.ZOHO_SMTP_HOST?.trim() ||
+    process.env.SMTP_HOST?.trim() ||
+    process.env.EMAIL_HOST?.trim() ||
+    process.env.MAIL_HOST?.trim() ||
+    'smtp.zoho.com';
+  const rawPort = Number(
+    process.env.ZOHO_SMTP_PORT ||
+      process.env.SMTP_PORT ||
+      process.env.EMAIL_PORT ||
+      process.env.MAIL_PORT ||
+      '465'
+  );
+  const port = Number.isFinite(rawPort) && rawPort > 0 ? rawPort : 465;
+  const user =
+    process.env.ZOHO_SMTP_USER?.trim() ||
+    process.env.ZOHO_USER?.trim() ||
+    process.env.ZOHO_EMAIL?.trim() ||
+    process.env.SMTP_USER?.trim() ||
+    process.env.EMAIL_USER?.trim() ||
+    process.env.MAIL_USER?.trim() ||
+    SITE_CONTACT_EMAIL;
+  const pass =
+    process.env.ZOHO_SMTP_PASS?.trim() ||
+    process.env.ZOHO_APP_PASSWORD?.trim() ||
+    process.env.ZOHO_PASS?.trim() ||
+    process.env.ZOHO_PASSWORD?.trim() ||
+    process.env.SMTP_PASS?.trim() ||
+    process.env.EMAIL_PASS?.trim() ||
+    process.env.EMAIL_PASSWORD?.trim() ||
+    process.env.MAIL_PASS?.trim() ||
+    '';
+
+  if (!pass) {
+    throw new MailerConfigError(
+      'Zoho Mail SMTP password (ZOHO_SMTP_PASS) is not configured on the server.'
+    );
+  }
+
+  return { host, port, user, pass };
+}
+
+export interface SendMailOptions {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string;
+}
+
+export async function sendZohoMail({
+  to,
+  subject,
+  text,
+  html,
+  replyTo,
+}: SendMailOptions) {
+  const { host, port, user, pass } = getSmtpConfig();
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: {
+      user,
+      pass,
+    },
+  });
+
+  await transporter.sendMail({
+    from: `Miniature Toy Poodle <${user}>`,
+    to: sanitizeHeader(to, 254),
+    replyTo: replyTo ? sanitizeHeader(replyTo, 254) : undefined,
+    subject: sanitizeHeader(subject, 200),
+    text,
+    html,
+  });
+}
