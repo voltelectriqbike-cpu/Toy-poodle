@@ -59,18 +59,23 @@ function getSmtpConfig() {
   const port = Number.isFinite(rawPort) && rawPort > 0 ? rawPort : 465;
   const user =
     process.env.ZOHO_SMTP_USER?.trim() ||
+    process.env.ZOHO_SMTP_USERNAME?.trim() ||
     process.env.ZOHO_USER?.trim() ||
     process.env.ZOHO_EMAIL?.trim() ||
+    process.env.ZOHO_MAIL?.trim() ||
     process.env.SMTP_USER?.trim() ||
+    process.env.SMTP_USERNAME?.trim() ||
     process.env.EMAIL_USER?.trim() ||
     process.env.MAIL_USER?.trim() ||
     SITE_CONTACT_EMAIL;
   const pass =
     process.env.ZOHO_SMTP_PASS?.trim() ||
+    process.env.ZOHO_SMTP_PASSWORD?.trim() ||
     process.env.ZOHO_APP_PASSWORD?.trim() ||
     process.env.ZOHO_PASS?.trim() ||
     process.env.ZOHO_PASSWORD?.trim() ||
     process.env.SMTP_PASS?.trim() ||
+    process.env.SMTP_PASSWORD?.trim() ||
     process.env.EMAIL_PASS?.trim() ||
     process.env.EMAIL_PASSWORD?.trim() ||
     process.env.MAIL_PASS?.trim() ||
