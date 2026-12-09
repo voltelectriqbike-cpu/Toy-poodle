@@ -93,13 +93,7 @@ export interface SendMailOptions {
   replyTo?: string;
 }
 
-export async function sendZohoMail({
-  to,
-  subject,
-  text,
-  html,
-  replyTo,
-}: SendMailOptions) {
+function createZohoTransport() {
   const { host, port, user, pass } = getSmtpConfig();
 
   const transporter = nodemailer.createTransport({
@@ -110,14 +104,70 @@ export async function sendZohoMail({
       user,
       pass,
     },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
 
-  await transporter.sendMail({
-    from: `Miniature Toy Poodle <${user}>`,
-    to: sanitizeHeader(to, 254),
-    replyTo: replyTo ? sanitizeHeader(replyTo, 254) : undefined,
-    subject: sanitizeHeader(subject, 200),
-    text,
-    html,
-  });
+  return { transporter, user };
+}
+
+export async function sendZohoMail({
+  to,
+  subject,
+  text,
+  html,
+  replyTo,
+}: SendMailOptions) {
+  const { transporter, user } = createZohoTransport();
+
+  try {
+    await transporter.sendMail({
+      from: `Miniature Toy Poodle <${user}>`,
+      to: sanitizeHeader(to, 254),
+      replyTo: replyTo ? sanitizeHeader(replyTo, 254) : undefined,
+      subject: sanitizeHeader(subject, 200),
+      text,
+      html,
+    });
+  } finally {
+    transporter.close();
+  }
+}
+
+export async function sendZohoMailPair(
+  primary: SendMailOptions,
+  autoReply?: SendMailOptions
+) {
+  const { transporter, user } = createZohoTransport();
+
+  try {
+    await transporter.sendMail({
+      from: `Miniature Toy Poodle <${user}>`,
+      to: sanitizeHeader(primary.to, 254),
+      replyTo: primary.replyTo ? sanitizeHeader(primary.replyTo, 254) : undefined,
+      subject: sanitizeHeader(primary.subject, 200),
+      text: primary.text,
+      html: primary.html,
+    });
+
+    if (autoReply) {
+      try {
+        await transporter.sendMail({
+          from: `Miniature Toy Poodle <${user}>`,
+          to: sanitizeHeader(autoReply.to, 254),
+          replyTo: autoReply.replyTo
+            ? sanitizeHeader(autoReply.replyTo, 254)
+            : undefined,
+          subject: sanitizeHeader(autoReply.subject, 200),
+          text: autoReply.text,
+          html: autoReply.html,
+        });
+      } catch {
+        // Auto-reply failure must not block confirmed primary notification
+      }
+    }
+  } finally {
+    transporter.close();
+  }
 }

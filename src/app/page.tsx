@@ -13,23 +13,39 @@ import {
   Truck,
 } from 'lucide-react';
 import { PUPPIES, TESTIMONIALS } from '@/data/puppies';
-import { BREED_FAQS } from '@/data/seo';
+import { BREED_FAQS, getSiteUrl } from '@/data/seo';
 import { PuppyCard } from '@/components/PuppyCard';
 import { SpotlightActions } from '@/components/SpotlightActions';
 import { ContactSection } from '@/components/ContactSection';
 
 export default function HomePage() {
-  const faqJsonLd = {
+  const siteUrl = getSiteUrl();
+  const homeStructuredData = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: BREED_FAQS.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
+    '@graph': [
+      {
+        '@type': 'FAQPage',
+        mainEntity: BREED_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
-    })),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -37,7 +53,7 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(homeStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       {/* Hero Section */}
@@ -47,6 +63,7 @@ export default function HomePage() {
           alt="Toy Poodle for sale in the USA — three apricot Toy Poodle puppies in a woven basket"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -201,7 +218,7 @@ export default function HomePage() {
               </div>
               <div>
                 <span className="text-[#2C2623]/60 block">Reservation Deposit</span>
-                <span className="text-sm font-bold text-[#C87D55] tabular-nums">$500 USD</span>
+                <span className="text-sm font-bold text-[#C87D55] tabular-nums">$200 USD</span>
               </div>
             </div>
 
@@ -301,7 +318,7 @@ export default function HomePage() {
             {
               step: '01',
               title: 'Browse & Inquire',
-              desc: 'Explore available puppies, view video tours, and contact us with any questions.',
+              desc: 'Explore available puppies, review health clearances, and submit our inquiry form with any questions.',
             },
             {
               step: '02',
@@ -310,8 +327,8 @@ export default function HomePage() {
             },
             {
               step: '03',
-              title: 'Place $500 Deposit',
-              desc: 'Choose Apple Pay, Zelle, Credit Card, or Bank Transfer at reservation checkout.',
+              title: 'Place $200 Deposit',
+              desc: 'Submit your inquiry form and coordinate your $200 deposit via Apple Pay, Zelle, Credit Card, or Bank Transfer.',
             },
             {
               step: '04',
@@ -440,7 +457,7 @@ export default function HomePage() {
               </li>
               <li>
                 <Link href="/puppies/poodle-03" className="text-[#2C2623] hover:text-[#C87D55] font-medium hover:underline">
-                  Black Toy Poodle (Bella)
+                  Chocolate Toy Poodle (Zilla)
                 </Link>
               </li>
               <li>

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { Mail, MapPin } from 'lucide-react';
 import { useStore } from './StoreContext';
 
 export function SiteFooter() {
@@ -48,64 +49,44 @@ export function SiteFooter() {
     <footer className="bg-[#2C2623] text-[#FAF8F5] pt-16 pb-12 px-6 mt-20">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-white/10">
         <div className="space-y-4">
-          <h3 className="font-serif font-bold text-lg text-white">Miniature Toy Poodle</h3>
+          <p className="font-serif font-bold text-lg text-white">Miniature Toy Poodle</p>
           <p className="text-xs text-[#FAF8F5]/70 leading-relaxed">
             Ethical preservation breeders of champion-line Toy and Miniature Poodles. Proudly serving families across all 50 US states with 10-year genetic health guarantees.
           </p>
         </div>
 
         <div className="space-y-3 text-xs">
-          <h4 className="font-bold text-white uppercase tracking-wider">US Legal &amp; Contracts</h4>
+          <p className="font-bold text-white uppercase tracking-wider">US Legal &amp; Contracts</p>
           <ul className="space-y-2 text-[#FAF8F5]/70">
             <li>
-              <a href="#privacy" onClick={(e) => e.preventDefault()} className="hover:text-white">
+              <Link href="/#contact" className="hover:text-white">
                 Privacy Policy
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#terms" onClick={(e) => e.preventDefault()} className="hover:text-white">
+              <Link href="/#guide" className="hover:text-white">
                 Terms of Service
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#health-guarantee" onClick={(e) => e.preventDefault()} className="hover:text-white">
+              <Link href="/#health" className="hover:text-white">
                 10-Year Health Guarantee Contract
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#purchase-agreement" onClick={(e) => e.preventDefault()} className="hover:text-white">
+              <Link href="/#process" className="hover:text-white">
                 Puppy Purchase Agreement
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
 
         <div className="space-y-3 text-xs">
-          <h4 className="font-bold text-white uppercase tracking-wider">Contact &amp; Delivery</h4>
+          <p className="font-bold text-white uppercase tracking-wider">Contact &amp; Delivery</p>
           <p className="text-[#FAF8F5]/70 flex items-start gap-1.5 leading-relaxed">
             <MapPin className="w-3.5 h-3.5 text-[#C87D55] shrink-0 mt-0.5" />
             <span>6131 Ronald Reagan Dr, Lake St Louis, MO 63367, United States</span>
           </p>
-          <div className="text-[#FAF8F5]/70 flex items-start gap-1.5 leading-relaxed">
-            <Phone className="w-3.5 h-3.5 text-[#C87D55] shrink-0 mt-0.5" />
-            <div className="space-y-0.5">
-              <div>
-                <a href="tel:+16608518508" className="hover:text-white transition-colors">
-                  (660) 851-8508
-                </a>{' '}
-                <span className="text-[#FAF8F5]/50">(Calls &amp; Messages only)</span>
-              </div>
-              <div className="flex items-center gap-2 text-[11px]">
-                <a href="sms:+16608518508" className="text-[#E39A72] hover:underline">
-                  Message
-                </a>
-                <span className="text-[#FAF8F5]/30">·</span>
-                <a href="tel:+16608518508" className="text-[#E39A72] hover:underline">
-                  Direct Call
-                </a>
-              </div>
-            </div>
-          </div>
           <p className="text-[#FAF8F5]/70 flex items-center gap-1.5">
             <Mail className="w-3.5 h-3.5 text-[#C87D55] shrink-0" />{' '}
             <a
@@ -125,7 +106,7 @@ export function SiteFooter() {
         </div>
 
         <div className="space-y-3 text-xs">
-          <h4 className="font-bold text-white uppercase tracking-wider">Upcoming Litters</h4>
+          <p className="font-bold text-white uppercase tracking-wider">Upcoming Litters</p>
           <p className="text-[#FAF8F5]/70">
             Subscribe for early notification when new Toy &amp; Miniature litters are born.
           </p>

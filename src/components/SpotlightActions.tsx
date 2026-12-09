@@ -1,8 +1,12 @@
+'use client';
+
 import Link from 'next/link';
-import { MessageSquare, Phone } from 'lucide-react';
 import type { Puppy } from '@/data/puppies';
+import { useStore } from './StoreContext';
 
 export function SpotlightActions({ puppy }: { puppy: Puppy }) {
+  const { openInquiryModal } = useStore();
+
   return (
     <div className="flex flex-wrap items-center gap-3 pt-1">
       <Link
@@ -11,20 +15,13 @@ export function SpotlightActions({ puppy }: { puppy: Puppy }) {
       >
         Explore Litter Profile
       </Link>
-      <a
-        href="sms:+16608518508"
-        className="px-5 py-3 rounded-full border border-[#2C2623]/20 text-[#2C2623] text-xs font-semibold hover:bg-[#FAF8F5] transition-colors whitespace-nowrap inline-flex items-center gap-1.5"
+      <button
+        type="button"
+        onClick={() => openInquiryModal(puppy)}
+        className="px-6 py-3 rounded-full bg-[#2C2623] text-white text-xs font-semibold hover:bg-[#3d3430] transition-colors whitespace-nowrap cursor-pointer"
       >
-        <MessageSquare className="w-3.5 h-3.5 text-[#C87D55]" />
-        Message
-      </a>
-      <a
-        href="tel:+16608518508"
-        className="px-5 py-3 rounded-full bg-[#2C2623] text-white text-xs font-semibold hover:bg-[#3d3430] transition-colors whitespace-nowrap inline-flex items-center gap-1.5"
-      >
-        <Phone className="w-3.5 h-3.5 text-[#C87D55]" />
-        Direct Call
-      </a>
+        Inquire Now
+      </button>
     </div>
   );
 }

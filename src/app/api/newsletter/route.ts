@@ -4,7 +4,7 @@ import {
   isValidEmail,
   MailerConfigError,
   sanitizeText,
-  sendZohoMail,
+  sendZohoMailPair,
   SITE_CONTACT_EMAIL,
 } from '@/lib/mailer';
 
@@ -26,21 +26,20 @@ export async function POST(request: Request) {
       );
     }
 
-    await sendZohoMail({
-      to: SITE_CONTACT_EMAIL,
-      replyTo: email,
-      subject: `New Upcoming Litters Subscriber — ${email}`,
-      text: `New litter alert subscriber from miniaturetoypoodle.com:\n\nEmail: ${email}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; color: #2C2623; max-width: 560px; margin: 0 auto; padding: 20px; background: #FAF8F5; border: 1px solid #E6DFD7; border-radius: 12px;">
-          <h3 style="font-family: Georgia, serif; margin-top: 0;">New Upcoming Litters Subscriber</h3>
-          <p style="font-size: 14px;">Email: <strong>${escapeHtml(email)}</strong></p>
-        </div>
-      `,
-    });
-
-    try {
-      await sendZohoMail({
+    await sendZohoMailPair(
+      {
+        to: SITE_CONTACT_EMAIL,
+        replyTo: email,
+        subject: `New Upcoming Litters Subscriber — ${email}`,
+        text: `New litter alert subscriber from miniaturetoypoodle.com:\n\nEmail: ${email}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; color: #2C2623; max-width: 560px; margin: 0 auto; padding: 20px; background: #FAF8F5; border: 1px solid #E6DFD7; border-radius: 12px;">
+            <h3 style="font-family: Georgia, serif; margin-top: 0;">New Upcoming Litters Subscriber</h3>
+            <p style="font-size: 14px;">Email: <strong>${escapeHtml(email)}</strong></p>
+          </div>
+        `,
+      },
+      {
         to: email,
         replyTo: SITE_CONTACT_EMAIL,
         subject: 'Subscribed to Upcoming Litters — Miniature Toy Poodle',
@@ -61,10 +60,8 @@ export async function POST(request: Request) {
             </p>
           </div>
         `,
-      });
-    } catch {
-      // Best-effort subscriber welcome email
-    }
+      }
+    );
 
     return NextResponse.json({ ok: true });
   } catch (error) {

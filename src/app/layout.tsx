@@ -4,7 +4,6 @@ import './globals.css';
 import { StoreProvider } from '@/components/StoreContext';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { CartDrawer } from '@/components/CartDrawer';
 import { InquiryModal } from '@/components/InquiryModal';
 import { getSiteUrl, US_SEO_KEYWORDS } from '@/data/seo';
 
@@ -29,21 +28,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: 'Toy Poodle for Sale USA | Miniature Toy Poodle',
-    template: '%s | Toy Poodle for Sale USA',
+    template: '%s | Miniature Toy Poodle',
   },
   description:
-    'Looking for a Toy Poodle for sale in the USA? Explore health-tested AKC Toy and Miniature Poodle puppies with a 10-year guarantee and 50-state delivery.',
+    'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700, $200 deposit) with a 10-year guarantee and 50-state delivery.',
   keywords: US_SEO_KEYWORDS,
   alternates: {
-    canonical: '/',
+    canonical: siteUrl,
     languages: {
-      'en-US': '/',
+      'en-US': siteUrl,
     },
   },
   openGraph: {
     title: 'Toy Poodle for Sale USA | Miniature Toy Poodle',
     description:
-      'Looking for a Toy Poodle for sale in the USA? Health-tested AKC Toy & Miniature Poodle puppies with a 10-year guarantee and nationwide delivery.',
+      'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700, $200 deposit) with a 10-year guarantee and 50-state delivery.',
     url: siteUrl,
     siteName: 'Miniature Toy Poodle',
     locale: 'en_US',
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Toy Poodle for Sale USA | Miniature Toy Poodle',
     description:
-      'Looking for a Toy Poodle for sale in the USA? Health-tested AKC Toy & Miniature Poodle puppies with nationwide flight nanny delivery.',
+      'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700) with nationwide flight nanny delivery.',
     images: ['/images/hero_cover.jpg'],
   },
   robots: {
@@ -76,8 +75,8 @@ export const metadata: Metadata = {
     },
   },
   other: {
-    'geo.region': 'US',
-    'geo.placename': 'United States',
+    'geo.region': 'US-MO',
+    'geo.placename': 'Lake St Louis, MO',
     'geo.country': 'US',
   },
 };
@@ -87,39 +86,61 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationJsonLd = {
+  const siteGraphJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Miniature Toy Poodle',
-    url: siteUrl,
-    image: `${siteUrl}/images/hero_cover.jpg`,
-    telephone: '+1-660-851-8508',
-    email: 'adopt@miniaturetoypoodle.com',
-    priceRange: '$3,000 - $4,000',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '6131 Ronald Reagan Dr',
-      addressLocality: 'Lake St Louis',
-      addressRegion: 'MO',
-      postalCode: '63367',
-      addressCountry: 'US',
-    },
-    areaServed: [
+    '@graph': [
       {
-        '@type': 'Country',
-        name: 'United States',
+        '@type': 'LocalBusiness',
+        '@id': `${siteUrl}/#organization`,
+        name: 'Miniature Toy Poodle',
+        url: siteUrl,
+        image: `${siteUrl}/images/hero_cover.jpg`,
+        email: 'adopt@miniaturetoypoodle.com',
+        priceRange: '$700',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '6131 Ronald Reagan Dr',
+          addressLocality: 'Lake St Louis',
+          addressRegion: 'MO',
+          postalCode: '63367',
+          addressCountry: 'US',
+        },
+        areaServed: [
+          {
+            '@type': 'Country',
+            name: 'United States',
+          },
+          {
+            '@type': 'City',
+            name: 'Lake St Louis',
+            containedInPlace: {
+              '@type': 'State',
+              name: 'Missouri',
+            },
+          },
+          {
+            '@type': 'City',
+            name: 'Auburn',
+            containedInPlace: {
+              '@type': 'State',
+              name: 'Washington',
+            },
+          },
+        ],
+        description:
+          'Ethical AKC Toy Poodle and Miniature Poodle breeders in the United States offering OFA and Embark DNA health-tested Red Toy, Teacup, Chocolate, and Miniature Poodle puppies with nationwide flight nanny delivery.',
       },
       {
-        '@type': 'City',
-        name: 'Auburn',
-        containedInPlace: {
-          '@type': 'State',
-          name: 'Washington',
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: 'Miniature Toy Poodle',
+        inLanguage: 'en-US',
+        publisher: {
+          '@id': `${siteUrl}/#organization`,
         },
       },
     ],
-    description:
-      'Ethical AKC Toy Poodle and Miniature Poodle breeders in the United States offering OFA and Embark DNA health-tested Red Toy, Teacup, Phantom, and Miniature Poodle puppies with nationwide flight nanny delivery.',
   };
 
   return (
@@ -131,14 +152,13 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c'),
+            __html: JSON.stringify(siteGraphJsonLd).replace(/</g, '\\u003c'),
           }}
         />
         <StoreProvider>
           <SiteHeader />
           <main className="flex-grow">{children}</main>
           <SiteFooter />
-          <CartDrawer />
           <InquiryModal />
         </StoreProvider>
       </body>

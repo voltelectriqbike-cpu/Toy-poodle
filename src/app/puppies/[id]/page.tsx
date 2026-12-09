@@ -18,28 +18,31 @@ export async function generateMetadata({
 
   if (!puppy) {
     return {
-      title: 'Puppy Not Found | Miniature Toy Poodle',
+      title: 'Puppy Not Found',
+      robots: { index: false, follow: true },
     };
   }
 
   const siteUrl = getSiteUrl();
-  const pageTitle = `${puppy.name} — ${puppy.color} ${puppy.breed} for Sale USA`;
+  const pageTitle = `${puppy.name} — ${puppy.breed} ($${puppy.price})`;
+  const pageDescription = `${puppy.name} is an AKC ${puppy.color} ${puppy.breed} puppy (${puppy.estAdultWeight}) for $${puppy.price} USD ($${puppy.deposit} deposit) with 50-state US delivery.`;
+  const canonicalUrl = `${siteUrl}/puppies/${puppy.id}`;
 
   return {
     title: pageTitle,
-    description: `${puppy.name} is an AKC ${puppy.color} ${puppy.breed} puppy (${puppy.estAdultWeight} est. adult weight) available for $${puppy.price.toLocaleString()} USD with nationwide US delivery.`,
+    description: pageDescription,
     keywords: [
       `${puppy.breed.toLowerCase()} for sale`,
       `${puppy.color.toLowerCase()} ${puppy.breed.toLowerCase()}`,
       ...US_SEO_KEYWORDS,
     ],
     alternates: {
-      canonical: `/puppies/${puppy.id}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: pageTitle,
-      description: puppy.description,
-      url: `${siteUrl}/puppies/${puppy.id}`,
+      title: `${pageTitle} | Miniature Toy Poodle`,
+      description: pageDescription,
+      url: canonicalUrl,
       locale: 'en_US',
       type: 'website',
       images: [
@@ -47,9 +50,15 @@ export async function generateMetadata({
           url: puppy.image,
           width: 1200,
           height: 900,
-          alt: `${puppy.name} - ${puppy.color} ${puppy.breed} puppy`,
+          alt: `${puppy.name} — ${puppy.color} ${puppy.breed} puppy for sale in the USA`,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${pageTitle} | Miniature Toy Poodle`,
+      description: pageDescription,
+      images: [puppy.image],
     },
   };
 }
@@ -67,30 +76,66 @@ export default async function PuppyDetailPage({
   }
 
   const siteUrl = getSiteUrl();
-  const productJsonLd = {
+  const detailGraphJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `${puppy.name} — AKC ${puppy.color} ${puppy.breed}`,
-    image: `${siteUrl}${puppy.image}`,
-    description: puppy.description,
-    brand: {
-      '@type': 'Brand',
-      name: 'Miniature Toy Poodle',
-    },
-    offers: {
-      '@type': 'Offer',
-      url: `${siteUrl}/puppies/${puppy.id}`,
-      priceCurrency: 'USD',
-      price: puppy.price,
-      availability:
-        puppy.status === 'Available'
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/LimitedAvailability',
-      areaServed: {
-        '@type': 'Country',
-        name: 'US',
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: `${puppy.name} — AKC ${puppy.color} ${puppy.breed}`,
+        sku: puppy.id,
+        image: `${siteUrl}${puppy.image}`,
+        description: puppy.description,
+        brand: {
+          '@type': 'Brand',
+          name: 'Miniature Toy Poodle',
+        },
+        offers: {
+          '@type': 'Offer',
+          url: `${siteUrl}/puppies/${puppy.id}`,
+          priceCurrency: 'USD',
+          price: puppy.price,
+          priceValidUntil: '2027-12-31',
+          itemCondition: 'https://schema.org/NewCondition',
+          availability:
+            puppy.status === 'Available'
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/LimitedAvailability',
+          seller: {
+            '@id': `${siteUrl}/#organization`,
+          },
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'US',
+            },
+          },
+        },
       },
-    },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Available Puppies',
+            item: `${siteUrl}/puppies`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: puppy.name,
+            item: `${siteUrl}/puppies/${puppy.id}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -98,7 +143,7 @@ export default async function PuppyDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(detailGraphJsonLd).replace(/</g, '\\u003c'),
         }}
       />
       <PuppyDetailClient puppy={puppy} />

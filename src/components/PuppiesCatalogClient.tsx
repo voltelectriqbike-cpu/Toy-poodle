@@ -17,19 +17,7 @@ export function PuppiesCatalogClient() {
   });
 
   return (
-    <div className="py-12 px-6 max-w-7xl mx-auto">
-      <div className="mb-10">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#C87D55] mb-2 block">
-          AKC TOY &amp; MINIATURE POODLE BREEDERS · USA
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#2C2623] mb-3">
-          Available Toy &amp; Miniature Poodles for Sale
-        </h1>
-        <p className="text-sm text-[#2C2623]/70 max-w-2xl">
-          Browse health-tested Red Toy Poodles, Miniature Poodles, Phantom, and Cream puppies from Lake St Louis, MO. Backed by our 10-year genetic health guarantee with nationwide US delivery, including Auburn, WA, Denver, CO, and all 50 states.
-        </p>
-      </div>
-
+    <div>
       {/* Filter Bar */}
       <div className="bg-white p-6 rounded-2xl border border-[#2C2623]/10 shadow-sm mb-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4">

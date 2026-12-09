@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Shield, ShoppingBag, Sparkles, Truck } from 'lucide-react';
+import { Shield, Sparkles, Truck } from 'lucide-react';
 import { useStore } from './StoreContext';
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { cartItems, setCartDrawerOpen } = useStore();
+  const { openInquiryModal } = useStore();
 
   return (
     <>
@@ -28,8 +28,8 @@ export function SiteHeader() {
         </span>
       </aside>
 
-      <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#2C2623]/10 px-6 py-4 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#2C2623]/10 px-4 sm:px-6 py-4 transition-all">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
           <Link href="/" className="text-left group flex items-center gap-2 focus:outline-none">
             <div className="w-10 h-10 rounded-full bg-[#C87D55]/10 flex items-center justify-center text-[#C87D55] group-hover:bg-[#C87D55] group-hover:text-white transition-colors">
               <Sparkles className="w-5 h-5" />
@@ -87,26 +87,14 @@ export function SiteHeader() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-4 shrink-0 relative z-10">
             <button
-              onClick={() => setCartDrawerOpen(true)}
-              className="relative p-2.5 rounded-full bg-[#2C2623]/5 hover:bg-[#2C2623]/10 text-[#2C2623] transition-colors cursor-pointer"
-              aria-label="Shopping Cart"
+              type="button"
+              onClick={() => openInquiryModal(null)}
+              className="px-4 sm:px-5 py-2.5 text-xs font-semibold text-white bg-[#C87D55] rounded-full hover:bg-[#b06a44] transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ShoppingBag className="w-5 h-5" />
-              {cartItems.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#C87D55] text-white text-xs font-bold flex items-center justify-center">
-                  {cartItems.length}
-                </span>
-              )}
+              Inquire Now
             </button>
-
-            <Link
-              href="/puppies"
-              className="px-5 py-2.5 text-xs font-semibold text-white bg-[#C87D55] rounded-full hover:bg-[#b06a44] transition-all shadow-sm whitespace-nowrap shrink-0"
-            >
-              Reserve Puppy ($500)
-            </Link>
           </div>
         </div>
       </header>

@@ -1,6 +1,11 @@
+const PRODUCTION_SITE_URL = 'https://www.miniaturetoypoodle.com';
+
 export function getSiteUrl(): string {
-  const raw = process.env.APP_URL || 'https://miniaturetoypoodle.com';
-  return raw.replace(/\/+$/, '');
+  const explicit = process.env.SITE_URL?.trim();
+  if (explicit && /^https:\/\/(www\.)?miniaturetoypoodle\.com/i.test(explicit)) {
+    return explicit.replace(/\/+$/, '');
+  }
+  return PRODUCTION_SITE_URL;
 }
 
 export const US_SEO_KEYWORDS: string[] = [
@@ -59,7 +64,7 @@ export const BREED_FAQS: BreedFaq[] = [
   {
     question: 'What is the typical Toy Poodle price and what is included when buying a Miniature Poodle?',
     answer:
-      'Our Toy Poodle and Miniature Poodle price ranges from $3,000 to $4,000 USD depending on coat genetics (including rare Red Toy Poodle, Red Miniature Poodle, and Phantom markings) and pedigree. Every puppy reservation requires a $500 USD deposit and includes AKC registration papers, OFA & Embark DNA health-tested lineage, age-appropriate vaccinations, microchipping, a 10-year genetic health guarantee, and our starter nutrition kit.',
+      'Our Toy Poodle and Miniature Poodle price is $700 USD per puppy across our available Red Toy Poodle, Apricot, and Chocolate litters. Every puppy reservation requires a $200 USD deposit and includes AKC registration papers, OFA & Embark DNA health-tested lineage, age-appropriate vaccinations, microchipping, a 10-year genetic health guarantee, and our starter nutrition kit.',
   },
   {
     question: 'Do you offer Toy Poodles and Miniature Poodles for sale near me across the USA (including Auburn, WA)?',
@@ -74,6 +79,6 @@ export const BREED_FAQS: BreedFaq[] = [
   {
     question: 'How do I safely buy a Miniature Poodle puppy or reserve a Red Toy Poodle online?',
     answer:
-      'Buying a Miniature Poodle or Toy Poodle puppy safely starts with verifying OFA and Embark genetic clearances and speaking directly with reputable breeders. Browse our available Toy and Miniature Poodle dogs and puppies, message or call us directly for live nursery updates, and place a $500 USD reservation deposit via Apple Pay, Zelle, Credit Card, or Bank Transfer to hold your puppy.',
+      'Buying a Miniature Poodle or Toy Poodle puppy safely starts with verifying OFA and Embark genetic clearances and speaking directly with reputable breeders. Browse our available Toy and Miniature Poodle dogs and puppies, message or call us directly for live nursery updates, and place a $200 USD reservation deposit via Apple Pay, Zelle, Credit Card, or Bank Transfer to hold your puppy.',
   },
 ];

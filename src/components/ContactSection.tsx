@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import { Check, Mail, MapPin } from 'lucide-react';
 import { PUPPIES } from '@/data/puppies';
 
 export function ContactSection() {
@@ -83,7 +83,7 @@ export function ContactSection() {
               >
                 adopt@miniaturetoypoodle.com
               </a>{' '}
-              or reach us directly by text or phone for immediate litter updates.
+              using the inquiry form for immediate litter updates.
             </p>
           </div>
 
@@ -106,34 +106,6 @@ export function ContactSection() {
                 >
                   adopt@miniaturetoypoodle.com
                 </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Phone className="w-4 h-4 text-[#C87D55] shrink-0 mt-0.5" />
-              <div className="space-y-2">
-                <p className="font-bold text-[#2C2623]">
-                  (660) 851-8508{' '}
-                  <span className="font-normal text-[#2C2623]/60">
-                    (Calls &amp; Messages only)
-                  </span>
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href="sms:+16608518508"
-                    className="px-3.5 py-1.5 rounded-full border border-[#2C2623]/20 text-[#2C2623] font-semibold inline-flex items-center gap-1.5 hover:bg-[#FAF8F5]"
-                  >
-                    <MessageSquare className="w-3 h-3 text-[#C87D55]" />
-                    Message
-                  </a>
-                  <a
-                    href="tel:+16608518508"
-                    className="px-3.5 py-1.5 rounded-full bg-[#2C2623] text-white font-semibold inline-flex items-center gap-1.5 hover:bg-[#3d3430]"
-                  >
-                    <Phone className="w-3 h-3 text-[#C87D55]" />
-                    Direct Call
-                  </a>
-                </div>
               </div>
             </div>
           </div>
