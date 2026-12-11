@@ -9,7 +9,7 @@ const baseUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Available Toy & Miniature Poodles',
   description:
-    'Browse AKC Toy Poodle and Miniature Poodle puppies for sale ($700, $200 deposit). Health-tested with a 10-year guarantee and 50-state US delivery.',
+    'Browse AKC Toy Poodle and Miniature Poodle puppies for sale ($700–$900, $200 deposit). Health-tested with a 10-year guarantee and 50-state US delivery.',
   keywords: US_SEO_KEYWORDS,
   alternates: {
     canonical: `${baseUrl}/puppies`,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Available Toy & Miniature Poodles | Miniature Toy Poodle',
     description:
-      'Browse AKC Toy Poodle and Miniature Poodle puppies for sale ($700, $200 deposit) with nationwide US flight nanny delivery.',
+      'Browse AKC Toy Poodle and Miniature Poodle puppies for sale ($700–$900, $200 deposit) with nationwide US flight nanny delivery.',
     url: `${baseUrl}/puppies`,
     locale: 'en_US',
     type: 'website',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Available Toy & Miniature Poodles | Miniature Toy Poodle',
     description:
-      'Browse AKC Toy Poodle and Miniature Poodle puppies for sale ($700, $200 deposit) across the USA.',
+      'Browse AKC Toy Poodle and Miniature Poodle puppies for sale ($700–$900, $200 deposit) across the USA.',
     images: ['/images/hero_cover.jpg'],
   },
 };

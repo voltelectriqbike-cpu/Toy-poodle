@@ -42,43 +42,51 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function cleanEnv(value: string | undefined): string {
+  if (!value) return '';
+  return value.trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+}
+
 function getSmtpConfig() {
   const host =
-    process.env.ZOHO_SMTP_HOST?.trim() ||
-    process.env.SMTP_HOST?.trim() ||
-    process.env.EMAIL_HOST?.trim() ||
-    process.env.MAIL_HOST?.trim() ||
+    cleanEnv(process.env.ZOHO_SMTP_HOST) ||
+    cleanEnv(process.env.SMTP_HOST) ||
+    cleanEnv(process.env.EMAIL_HOST) ||
+    cleanEnv(process.env.MAIL_HOST) ||
     'smtp.zoho.com';
   const rawPort = Number(
-    process.env.ZOHO_SMTP_PORT ||
-      process.env.SMTP_PORT ||
-      process.env.EMAIL_PORT ||
-      process.env.MAIL_PORT ||
+    cleanEnv(process.env.ZOHO_SMTP_PORT) ||
+      cleanEnv(process.env.SMTP_PORT) ||
+      cleanEnv(process.env.EMAIL_PORT) ||
+      cleanEnv(process.env.MAIL_PORT) ||
       '465'
   );
   const port = Number.isFinite(rawPort) && rawPort > 0 ? rawPort : 465;
   const user =
-    process.env.ZOHO_SMTP_USER?.trim() ||
-    process.env.ZOHO_SMTP_USERNAME?.trim() ||
-    process.env.ZOHO_USER?.trim() ||
-    process.env.ZOHO_EMAIL?.trim() ||
-    process.env.ZOHO_MAIL?.trim() ||
-    process.env.SMTP_USER?.trim() ||
-    process.env.SMTP_USERNAME?.trim() ||
-    process.env.EMAIL_USER?.trim() ||
-    process.env.MAIL_USER?.trim() ||
+    cleanEnv(process.env.ZOHO_SMTP_USER) ||
+    cleanEnv(process.env.ZOHO_SMTP_USERNAME) ||
+    cleanEnv(process.env.ZOHO_SMTP_EMAIL) ||
+    cleanEnv(process.env.ZOHO_USER) ||
+    cleanEnv(process.env.ZOHO_EMAIL) ||
+    cleanEnv(process.env.ZOHO_MAIL) ||
+    cleanEnv(process.env.ZOHO_MAIL_USER) ||
+    cleanEnv(process.env.SMTP_USER) ||
+    cleanEnv(process.env.SMTP_USERNAME) ||
+    cleanEnv(process.env.EMAIL_USER) ||
+    cleanEnv(process.env.MAIL_USER) ||
     SITE_CONTACT_EMAIL;
   const pass =
-    process.env.ZOHO_SMTP_PASS?.trim() ||
-    process.env.ZOHO_SMTP_PASSWORD?.trim() ||
-    process.env.ZOHO_APP_PASSWORD?.trim() ||
-    process.env.ZOHO_PASS?.trim() ||
-    process.env.ZOHO_PASSWORD?.trim() ||
-    process.env.SMTP_PASS?.trim() ||
-    process.env.SMTP_PASSWORD?.trim() ||
-    process.env.EMAIL_PASS?.trim() ||
-    process.env.EMAIL_PASSWORD?.trim() ||
-    process.env.MAIL_PASS?.trim() ||
+    cleanEnv(process.env.ZOHO_SMTP_PASS) ||
+    cleanEnv(process.env.ZOHO_SMTP_PASSWORD) ||
+    cleanEnv(process.env.ZOHO_APP_PASSWORD) ||
+    cleanEnv(process.env.ZOHO_PASS) ||
+    cleanEnv(process.env.ZOHO_PASSWORD) ||
+    cleanEnv(process.env.ZOHO_MAIL_PASS) ||
+    cleanEnv(process.env.SMTP_PASS) ||
+    cleanEnv(process.env.SMTP_PASSWORD) ||
+    cleanEnv(process.env.EMAIL_PASS) ||
+    cleanEnv(process.env.EMAIL_PASSWORD) ||
+    cleanEnv(process.env.MAIL_PASS) ||
     '';
 
   if (!pass) {
