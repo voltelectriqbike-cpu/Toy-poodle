@@ -149,6 +149,10 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
     >
       <head>
+        <meta
+          name="google-site-verification"
+          content="vwCFb8zd-GYQTWeukymE3Q4GSeyZs7CQEsRP2jMbBaQ"
+        />
         <script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-TQJ2554Q"
