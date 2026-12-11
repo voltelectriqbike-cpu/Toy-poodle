@@ -148,6 +148,17 @@ export default function RootLayout({
       lang="en-US"
       className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
     >
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TQJ2554Q"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-[#FAF8F5] text-[#2C2623] flex flex-col selection:bg-[#C87D55] selection:text-white antialiased">
         <script
           type="application/ld+json"
