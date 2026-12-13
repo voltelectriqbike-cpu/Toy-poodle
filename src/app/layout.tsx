@@ -154,17 +154,17 @@ export default function RootLayout({
           content="vwCFb8zd-GYQTWeukymE3Q4GSeyZs7CQEsRP2jMbBaQ"
         />
         <script
-          async
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'AW-17761994310');`,
+          }}
+        />
+        <script
+          defer
           src="https://www.googletagmanager.com/gtm.js?id=GTM-TQJ2554Q"
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
-          }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `function gtag_report_conversion(url) {\n  var callback = function () {\n    if (typeof(url) != 'undefined') {\n      window.location = url;\n    }\n  };\n  gtag('event', 'conversion', {\n      'send_to': 'AW-17761994310/XBfdCOSh0ccbEMaMypVC',\n      'value': 0.0,\n      'currency': 'USD',\n      'transaction_id': '',\n      'event_callback': callback\n  });\n  return false;\n}`,
+            __html: `function gtag_report_conversion(url, value, transactionId) {\n  var callback = function () {\n    if (typeof(url) != 'undefined') {\n      window.location = url;\n    }\n  };\n  var convValue = typeof(value) === 'number' && value > 0 ? value : 0.0;\n  var txId = typeof(transactionId) === 'string' ? transactionId : '';\n  gtag('event', 'conversion', {\n      'send_to': 'AW-17761994310/XBfdCOSh0ccbEMaMypVC',\n      'value': convValue,\n      'currency': 'USD',\n      'transaction_id': txId,\n      'event_callback': callback\n  });\n  return false;\n}`,
           }}
         />
       </head>

@@ -44,12 +44,28 @@ export function ContactSection() {
         return;
       }
 
+      const matchedPuppy = PUPPIES.find((p) => p.id === formState.puppyId);
+      const convValue = matchedPuppy ? matchedPuppy.price : 700;
+      const txId = `MTP-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const win = window as Window & {
+        gtag_report_conversion?: (
+          url?: string,
+          value?: number,
+          transactionId?: string
+        ) => boolean;
+        gtag?: (...args: unknown[]) => void;
+      };
+      if (typeof win.gtag_report_conversion === 'function') {
+        win.gtag_report_conversion(undefined, convValue, txId);
+      } else {
+        win.gtag?.('event', 'conversion', {
+          send_to: 'AW-17761994310/XBfdCOSh0ccbEMaMypVC',
+          value: convValue,
+          currency: 'USD',
+          transaction_id: txId,
+        });
+      }
       setSubmitted(true);
-      (
-        window as Window & {
-          gtag_report_conversion?: (url?: string) => boolean;
-        }
-      ).gtag_report_conversion?.();
       setFormState({
         puppyId: '',
         name: '',
