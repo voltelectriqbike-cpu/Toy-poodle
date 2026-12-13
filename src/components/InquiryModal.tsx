@@ -86,6 +86,11 @@ export function InquiryModal() {
       }
 
       setInquirySubmitted(true);
+      (
+        window as Window & {
+          gtag_report_conversion?: (url?: string) => boolean;
+        }
+      ).gtag_report_conversion?.();
     } catch {
       setErrorMsg(
         'Network error while sending inquiry. Please email adopt@miniaturetoypoodle.com.'

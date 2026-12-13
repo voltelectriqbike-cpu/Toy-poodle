@@ -162,6 +162,11 @@ export default function RootLayout({
             __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
           }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `function gtag_report_conversion(url) {\n  var callback = function () {\n    if (typeof(url) != 'undefined') {\n      window.location = url;\n    }\n  };\n  gtag('event', 'conversion', {\n      'send_to': 'AW-17761994310/XBfdCOSh0ccbEMaMypVC',\n      'value': 0.0,\n      'currency': 'USD',\n      'transaction_id': '',\n      'event_callback': callback\n  });\n  return false;\n}`,
+          }}
+        />
       </head>
       <body className="min-h-screen bg-[#FAF8F5] text-[#2C2623] flex flex-col selection:bg-[#C87D55] selection:text-white antialiased">
         <script

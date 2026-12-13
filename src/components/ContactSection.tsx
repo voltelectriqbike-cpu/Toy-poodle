@@ -45,6 +45,11 @@ export function ContactSection() {
       }
 
       setSubmitted(true);
+      (
+        window as Window & {
+          gtag_report_conversion?: (url?: string) => boolean;
+        }
+      ).gtag_report_conversion?.();
       setFormState({
         puppyId: '',
         name: '',
