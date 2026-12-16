@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   const siteUrl = getSiteUrl();
   const pageTitle = `${puppy.name} — ${puppy.breed} ($${puppy.price})`;
-  const pageDescription = `${puppy.name} is an AKC ${puppy.color} ${puppy.breed} puppy (${puppy.estAdultWeight}) for $${puppy.price} USD ($${puppy.deposit} deposit) with 50-state US delivery.`;
+  const pageDescription = `${puppy.name} is an AKC ${puppy.color} ${puppy.breed} puppy (${puppy.estAdultWeight}) for $${puppy.price} USD with 50-state US delivery.`;
   const canonicalUrl = `${siteUrl}/puppies/${puppy.id}`;
 
   return {

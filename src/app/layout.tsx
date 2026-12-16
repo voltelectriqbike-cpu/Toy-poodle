@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | Miniature Toy Poodle',
   },
   description:
-    'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700–$900, $200 deposit) with a 10-year guarantee and 50-state delivery.',
+    'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700–$900) with a 10-year guarantee and 50-state delivery.',
   keywords: US_SEO_KEYWORDS,
   alternates: {
     canonical: siteUrl,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Toy Poodle for Sale USA | Miniature Toy Poodle',
     description:
-      'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700–$900, $200 deposit) with a 10-year guarantee and 50-state delivery.',
+      'Toy Poodle for sale in the USA. Health-tested AKC Toy & Miniature Poodle puppies ($700–$900) with a 10-year guarantee and 50-state delivery.',
     url: siteUrl,
     siteName: 'Miniature Toy Poodle',
     locale: 'en_US',

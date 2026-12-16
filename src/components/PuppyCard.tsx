@@ -50,9 +50,6 @@ export function PuppyCard({ puppy }: { puppy: Puppy }) {
             <p className="text-lg font-bold text-[#C87D55] tabular-nums">
               ${puppy.price.toLocaleString()}
             </p>
-            <p className="text-[10px] text-[#2C2623]/60 tabular-nums">
-              Deposit: ${puppy.deposit}
-            </p>
           </div>
         </div>
 

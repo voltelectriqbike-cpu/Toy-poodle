@@ -64,7 +64,7 @@ export const BREED_FAQS: BreedFaq[] = [
   {
     question: 'What is the typical Toy Poodle price and what is included when buying a Miniature Poodle?',
     answer:
-      'Our Toy Poodle and Miniature Poodle price ranges from $700 to $900 USD per puppy across our available Red Toy Poodle, Apricot, and Chocolate litters. Every puppy reservation requires a $200 USD deposit and includes AKC registration papers, OFA & Embark DNA health-tested lineage, age-appropriate vaccinations, microchipping, a 10-year genetic health guarantee, and our starter nutrition kit.',
+      'Our Toy Poodle and Miniature Poodle price ranges from $700 to $900 USD per puppy across our available Red Toy Poodle, Apricot, and Chocolate litters. Every puppy includes AKC registration papers, OFA & Embark DNA health-tested lineage, age-appropriate vaccinations, microchipping, a 10-year genetic health guarantee, and our starter nutrition kit.',
   },
   {
     question: 'Do you offer Toy Poodles and Miniature Poodles for sale near me across the USA (including Auburn, WA)?',
@@ -79,6 +79,6 @@ export const BREED_FAQS: BreedFaq[] = [
   {
     question: 'How do I safely buy a Miniature Poodle puppy or reserve a Red Toy Poodle online?',
     answer:
-      'Buying a Miniature Poodle or Toy Poodle puppy safely starts with verifying OFA and Embark genetic clearances and speaking directly with reputable breeders. Browse our available Toy and Miniature Poodle dogs and puppies, message or call us directly for live nursery updates, and place a $200 USD reservation deposit via Apple Pay, Zelle, Credit Card, or Bank Transfer to hold your puppy.',
+      'Buying a Miniature Poodle or Toy Poodle puppy safely starts with verifying OFA and Embark genetic clearances and speaking directly with reputable breeders. Browse our available Toy and Miniature Poodle dogs and puppies, submit an inquiry for live nursery updates, and coordinate adoption arrangements via Apple Pay, Zelle, Credit Card, or Bank Transfer.',
   },
 ];

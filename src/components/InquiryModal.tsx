@@ -7,7 +7,7 @@ import { useStore } from './StoreContext';
 
 const INQUIRY_TOPICS = [
   'Puppy Availability & General Info',
-  'Reserve with $200 Deposit',
+  'Adoption & Reservation Info',
   'Flight Nanny Delivery Quote',
   'In-Person Pickup (Lake St Louis, MO)',
 ] as const;
@@ -86,11 +86,7 @@ export function InquiryModal() {
       }
 
       setInquirySubmitted(true);
-      const convValue = selectedPuppy
-        ? formState.inquiryType.includes('Deposit')
-          ? selectedPuppy.deposit
-          : selectedPuppy.price
-        : 700;
+      const convValue = selectedPuppy ? selectedPuppy.price : 700;
       const txId = `MTP-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
       const win = window as Window & {
         gtag_report_conversion?: (
@@ -144,7 +140,7 @@ export function InquiryModal() {
             </h3>
             {selectedPuppy && (
               <p className="text-xs text-[#2C2623]/70 mt-0.5">
-                {selectedPuppy.breed} · {selectedPuppy.color} · ${selectedPuppy.price.toLocaleString()} USD (${selectedPuppy.deposit} deposit)
+                {selectedPuppy.breed} · {selectedPuppy.color} · ${selectedPuppy.price.toLocaleString()} USD
               </p>
             )}
           </div>

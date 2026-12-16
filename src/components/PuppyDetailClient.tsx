@@ -126,19 +126,11 @@ export function PuppyDetailClient({ puppy }: { puppy: Puppy }) {
               </div>
             </div>
 
-            <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#2C2623]/10 space-y-2">
+            <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#2C2623]/10">
               <div className="flex justify-between items-center">
                 <span className="text-xs text-[#2C2623]/70">Full Puppy Value</span>
                 <span className="text-xl font-bold text-[#2C2623] tabular-nums">
                   ${puppy.price.toLocaleString()} USD
-                </span>
-              </div>
-              <div className="flex justify-between items-center pt-2 border-t border-[#2C2623]/10">
-                <span className="text-xs text-[#C87D55] font-semibold">
-                  Reservation Deposit
-                </span>
-                <span className="text-lg font-bold text-[#C87D55] tabular-nums">
-                  ${puppy.deposit} USD
                 </span>
               </div>
             </div>

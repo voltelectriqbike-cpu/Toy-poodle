@@ -217,8 +217,8 @@ export default function HomePage() {
                 <span className="text-sm font-bold text-[#6B8E78]">OFA &amp; Embark Clear</span>
               </div>
               <div>
-                <span className="text-[#2C2623]/60 block">Reservation Deposit</span>
-                <span className="text-sm font-bold text-[#C87D55] tabular-nums">$200 USD</span>
+                <span className="text-[#2C2623]/60 block">Puppy Price</span>
+                <span className="text-sm font-bold text-[#C87D55] tabular-nums">$700 USD</span>
               </div>
             </div>
 
@@ -327,8 +327,8 @@ export default function HomePage() {
             },
             {
               step: '03',
-              title: 'Place $200 Deposit',
-              desc: 'Submit your inquiry form and coordinate your $200 deposit via Apple Pay, Zelle, Credit Card, or Bank Transfer.',
+              title: 'Confirm Your Adoption',
+              desc: 'Submit your inquiry form and coordinate payment and delivery details via Apple Pay, Zelle, Credit Card, or Bank Transfer.',
             },
             {
               step: '04',

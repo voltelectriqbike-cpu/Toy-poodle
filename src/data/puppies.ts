@@ -9,7 +9,6 @@ export interface Puppy {
   estAdultWeight: string;
   currentWeight: string;
   price: number;
-  deposit: number;
   status: 'Available' | 'Reserved' | 'Adopted';
   tag: string;
   image: string;
@@ -38,7 +37,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '4.5 - 5.5 lbs',
     currentWeight: '2.1 lbs',
     price: 700,
-    deposit: 200,
     status: 'Available',
     tag: 'Ready Now',
     image: '/assets/aistudio/-4954266530405354536_121_d258ed7a.jpg',
@@ -59,7 +57,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '12 - 14 lbs',
     currentWeight: '3.8 lbs',
     price: 700,
-    deposit: 200,
     status: 'Available',
     tag: 'Ready Now',
     image: '/assets/aistudio/-4954266530405354547_121_9c621f8f.jpg',
@@ -80,7 +77,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '4 - 5 lbs',
     currentWeight: '1.9 lbs',
     price: 700,
-    deposit: 200,
     status: 'Available',
     tag: 'Rare Color',
     image: '/assets/aistudio/-4954266530405354523_121_2b9b74b2.jpg',
@@ -101,7 +97,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '13 - 15 lbs',
     currentWeight: '4.2 lbs',
     price: 700,
-    deposit: 200,
     status: 'Available',
     tag: 'Ready Now',
     image: '/assets/aistudio/-4954266530405354541_121_de8f8469.jpg',
@@ -122,7 +117,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '5 - 6 lbs',
     currentWeight: '2.3 lbs',
     price: 700,
-    deposit: 200,
     status: 'Available',
     tag: 'Ready Now',
     image: '/assets/aistudio/-4954266530405354530_121_f33ad22c.jpg',
@@ -143,7 +137,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '4.5 - 5.5 lbs',
     currentWeight: '2.0 lbs',
     price: 800,
-    deposit: 200,
     status: 'Available',
     tag: 'Teddy Bear',
     image: '/assets/aistudio/-4958836397083135539_121_241ca2e0.jpg',
@@ -164,7 +157,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '4 - 5 lbs',
     currentWeight: '1.8 lbs',
     price: 900,
-    deposit: 200,
     status: 'Available',
     tag: 'Rare Color',
     image: '/assets/aistudio/-4958836397083135530_121_3b5dee69.jpg',
@@ -185,7 +177,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '4.5 - 5.5 lbs',
     currentWeight: '2.1 lbs',
     price: 700,
-    deposit: 200,
     status: 'Available',
     tag: 'Ready Now',
     image: '/assets/aistudio/-4958836397083135551_121_5b05997d.jpg',
@@ -206,7 +197,6 @@ export const PUPPIES: Puppy[] = [
     estAdultWeight: '5 - 6 lbs',
     currentWeight: '2.2 lbs',
     price: 800,
-    deposit: 200,
     status: 'Available',
     tag: 'Ready Now',
     image: '/assets/aistudio/-4958836397083135543_121_635f06f8.jpg',
